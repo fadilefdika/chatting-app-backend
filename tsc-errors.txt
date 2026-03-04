@@ -1,0 +1,64 @@
+﻿
+> nestjs-backend@0.0.1 build
+> nest build
+
+npm : 
+[96msrc/auth/auth.module.ts[0m:[93m21[0m:[93m7[0m 
+- [91merror[0m[90m TS2322: [0mType '(configService: 
+ConfigService) => { secret: string | undefined; 
+signOptions: { expiresIn: string | undefined; }; }' is 
+not assignable to type '(...args: any[]) => 
+JwtModuleOptions | Promise<JwtModuleOptions>'.
+At line:1 char:1
++ npm run build 2>&1 | Out-File -FilePath 
+tsc-errors.txt -Encoding utf8 ...
++ ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([96msrc/a 
+   uth/a...oduleOptions>'.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Found 3 error(s).
+  Type '{ secret: string | undefined; signOptions: { 
+expiresIn: string | undefined; }; }' is not assignable 
+to type 'JwtModuleOptions | Promise<JwtModuleOptions>'.
+    Type '{ secret: string | undefined; signOptions: { 
+expiresIn: string | undefined; }; }' is not assignable 
+to type 'JwtModuleOptions'.
+      The types of 'signOptions.expiresIn' are 
+incompatible between these types.
+        Type 'string | undefined' is not assignable to 
+type 'number | StringValue | undefined'.
+          Type 'string' is not assignable to type 
+'number | StringValue | undefined'.
+
+[7m21[0m       useFactory: (configService: 
+ConfigService) => ({
+[7m  [0m [91m      ~~~~~~~~~~[0m
+
+  [96mnode_modules/@nestjs/jwt/dist/interfaces/jwt-modu
+le-options.interface.d.ts[0m:[93m24[0m:[93m5[0m
+    [7m24[0m     useFactory?: (...args: any[]) => 
+Promise<JwtModuleOptions> | JwtModuleOptions;
+    [7m  [0m [96m    ~~~~~~~~~~[0m
+    The expected type comes from property 'useFactory' 
+which is declared here on type 'JwtModuleAsyncOptions'
+[96msrc/auth/auth.controller.ts[0m:[93m30[0m:[93m9
+[0m - [91merror[0m[90m TS4053: [0mReturn type of 
+public method from exported class has or is using name 
+'SafeUser' from external module "C:/Users/aus/.gemini/an
+tigravity/scratch/nestjs-backend/src/auth/auth.service" 
+but cannot be named.
+
+[7m30[0m   async register(@Body() dto: RegisterDto) {
+[7m  [0m [91m        ~~~~~~~~[0m
+[96msrc/auth/auth.controller.ts[0m:[93m44[0m:[93m9
+[0m - [91merror[0m[90m TS4053: [0mReturn type of 
+public method from exported class has or is using name 
+'SafeUser' from external module "C:/Users/aus/.gemini/an
+tigravity/scratch/nestjs-backend/src/auth/auth.service" 
+but cannot be named.
+
+[7m44[0m   async login(@Body() dto: LoginDto) {
+[7m  [0m [91m        ~~~~~[0m
+
+
