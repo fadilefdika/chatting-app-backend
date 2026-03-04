@@ -40,6 +40,9 @@ let ProfileService = class ProfileService {
         const updated = await this.profileRepository.upsertByUserId(userId, update);
         return updated.toObject();
     }
+    async getProfiles(currentUserId) {
+        return this.profileRepository.findAllExcluding(currentUserId);
+    }
 };
 exports.ProfileService = ProfileService;
 exports.ProfileService = ProfileService = __decorate([

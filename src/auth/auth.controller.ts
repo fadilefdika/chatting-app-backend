@@ -15,7 +15,7 @@ import { Public } from '../common/decorators/public.decorator';
 
 @ApiTags('auth')
 @UseGuards(ThrottlerGuard)
-@Controller()
+@Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 

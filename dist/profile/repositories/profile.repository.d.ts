@@ -5,4 +5,5 @@ export declare class ProfileRepository {
     constructor(profileModel: Model<ProfileDocument>);
     findByUserId(userId: string): Promise<Profile | null>;
     upsertByUserId(userId: string, data: Partial<Profile>): Promise<ProfileDocument>;
+    findAllExcluding(userId: string): Promise<Profile[]>;
 }

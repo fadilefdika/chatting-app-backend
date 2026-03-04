@@ -30,6 +30,12 @@ let ProfileRepository = class ProfileRepository {
             .findOneAndUpdate({ userId }, { $set: data }, { new: true, upsert: true, runValidators: true })
             .exec();
     }
+    async findAllExcluding(userId) {
+        return this.profileModel
+            .find({ userId: { $ne: userId } })
+            .lean()
+            .exec();
+    }
 };
 exports.ProfileRepository = ProfileRepository;
 exports.ProfileRepository = ProfileRepository = __decorate([

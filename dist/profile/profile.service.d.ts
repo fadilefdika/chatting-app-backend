@@ -10,4 +10,5 @@ export declare class ProfileService {
     constructor(profileRepository: ProfileRepository, horoscopeStrategy: HoroscopeStrategy, zodiacStrategy: ZodiacStrategy);
     getProfile(userId: string): Promise<Profile>;
     updateProfile(userId: string, dto: UpdateProfileDto): Promise<Profile>;
+    getProfiles(currentUserId: string): Promise<Profile[]>;
 }

@@ -9,4 +9,7 @@ export declare class ProfileController {
     updateProfile(user: {
         _id: string;
     }, dto: UpdateProfileDto): Promise<import("./schemas/profile.schema").Profile>;
+    discoverProfiles(user: {
+        _id: string;
+    }): Promise<import("./schemas/profile.schema").Profile[]>;
 }

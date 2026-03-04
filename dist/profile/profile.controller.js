@@ -29,6 +29,9 @@ let ProfileController = class ProfileController {
     updateProfile(user, dto) {
         return this.profileService.updateProfile(user._id, dto);
     }
+    discoverProfiles(user) {
+        return this.profileService.getProfiles(user._id);
+    }
 };
 exports.ProfileController = ProfileController;
 __decorate([
@@ -53,6 +56,18 @@ __decorate([
     __metadata("design:paramtypes", [Object, update_profile_dto_1.UpdateProfileDto]),
     __metadata("design:returntype", void 0)
 ], ProfileController.prototype, "updateProfile", null);
+__decorate([
+    (0, common_1.Get)('discover'),
+    (0, swagger_1.ApiOperation)({ summary: 'Discover other user profiles' }),
+    (0, swagger_1.ApiResponse)({
+        status: 200,
+        description: 'List of other user profiles retrieved successfully',
+    }),
+    __param(0, (0, current_user_decorator_1.CurrentUser)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", void 0)
+], ProfileController.prototype, "discoverProfiles", null);
 exports.ProfileController = ProfileController = __decorate([
     (0, swagger_1.ApiTags)('profile'),
     (0, swagger_1.ApiBearerAuth)(),
